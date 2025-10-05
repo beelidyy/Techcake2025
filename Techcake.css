@@ -1,0 +1,246 @@
+/* Reset e configurações básicas */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+  background: #fdf6f0;
+  overflow-x: hidden;
+}
+
+/* Navbar */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  z-index: 1000;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid #eee;
+  border-radius: 0 0 20px 20px;
+}
+
+nav a {
+  color: #1b5e20;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.05rem;
+  transition: color 0.3s ease;
+}
+
+nav a:hover,
+nav a.active {
+  color: #b5838d;
+}
+
+/* Seções */
+section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 100px 20px;
+  position: relative;
+  border-radius: 20px;
+  margin: 20px;
+}
+
+/* Backgrounds específicos das seções */
+#inicio {
+  background: linear-gradient(rgba(250, 245, 240, 0.9), rgba(16, 116, 3, 0.7)),
+    url('https://picsum.photos/1600/900?1') center/cover no-repeat;
+}
+
+#sobre {
+  background: linear-gradient(rgba(250, 245, 240, 0.9), rgba(16, 116, 3, 0.7)),
+    url('https://picsum.photos/1600/900?2') center/cover no-repeat;
+}
+
+#galeria {
+  background: linear-gradient(rgba(255, 250, 245, 0.8), rgba(255, 250, 245, 0.8)),
+    url('https://picsum.photos/1600/900?3') center/cover no-repeat;
+}
+
+#contato {
+  background: linear-gradient(rgba(250, 245, 240, 0.9), rgba(250, 245, 240, 0.9)),
+    url('https://picsum.photos/1600/900?4') center/cover no-repeat;
+}
+
+/* Títulos e textos */
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  margin-bottom: 20px;
+  color: #1b5e20;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  margin-top: 25px;
+  color: #555;
+}
+
+p {
+  max-width: 700px;
+  line-height: 1.7;
+  font-size: 1.15rem;
+  margin-bottom: 20px;
+  color: #555;
+}
+
+/* Separadores decorativos */
+hr {
+  width: 50%;
+  border: none;
+  border-top: 2px solid #1d7e00;
+  margin: 25px auto;
+  border-radius: 2px;
+}
+
+/* Botões gerais */
+.btn {
+  margin-top: 20px;
+  padding: 12px 30px;
+  border: 2px solid #1b5e20;
+  border-radius: 40px;
+  background: #fdf6f0;
+  color: #1b5e20;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.btn:hover {
+  background: #1b5e20;
+  color: #fdf6f0;
+  transform: scale(1.05);
+}
+
+/* Botões Instagram */
+.btn-instagram {
+  display: inline-block;
+  border: 2px solid #4caf50;
+  color: #4caf50;
+  padding: 12px 25px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  margin: 10px 0;
+  transition: all 0.3s ease;
+}
+
+.btn-instagram:hover {
+  background: #4caf50;
+  color: white;
+}
+
+/* Galeria */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+  width: 85%;
+}
+
+.galeria img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+
+.galeria img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Pequena animação */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1,
+p,
+h2,
+.btn,
+.btn-instagram,
+.galeria img {
+  animation: fadeInUp 1s ease forwards;
+}
+
+/* Ícones decorativos nos títulos */
+h1::after {
+  content: " ";
+  font-size: 1.2rem;
+  color: #b5838d;
+}
+
+h2::before {
+  content: " ";
+  font-size: 1.2rem;
+  margin-right: 5px;
+}
+
+/* Quadrados ODS */
+.ods-box {
+  border-radius: 15px;
+  padding: 20px;
+  margin: 20px 0;
+  max-width: 700px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: left;
+  transition: transform 0.3s, box-shadow 0.3s;
+  color: #fff; /* texto branco para todo o bloco */
+}
+
+/* Hover dos quadrados */
+.ods-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Cores de fundo por ODS */
+.ods2 { background-color: #4C9F38; }   /* verde */
+.ods3 { background-color: #C5192D; }   /* vermelho */
+.ods8 { background-color: #A21942; }   /* rosa escuro */
+.ods12 { background-color: #FFB400; }  /* amarelo */
+
+/* Título do ODS herda branco */
+.ods-box h2 {
+  margin-bottom: 10px;
+  font-size: 1.4rem;
+  color: inherit;
+}
+
+/* Texto dentro do quadrado herda branco */
+.ods-box p {
+  line-height: 1.6;
+  font-size: 1rem;
+  color: inherit;
+}

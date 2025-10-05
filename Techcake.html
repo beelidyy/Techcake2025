@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Techcake: Conheçamos!</title>
+  <link rel="icon" type="image/png" href="Logo Techcake.png" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* RESET E CONFIGURACOES BASICAS
+    body 1 cor: legenda das imagens
+    body 2 cor: cor de fundo de todo o site*/
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #000000;
+      background: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /*NAVBAR BARRA DE NAVEGACAO
+    nav 1 cor: barra de navegacao
+    nav 2 cor: borda com luz da barra de navegacao 
+    nav 3 cor: borda fina da barra de navegacao
+
+    nav a 1 cor: cor do botoes na barra de inicio qnd coloca o mouse em cima
+    
+    nav a.active: cor do botao "inicio" na barra de navegacao
+
+    #inicio 1cor e 2cor: degrade em cima e em baixo
+    #sobre 1cor e 2cor: degrade em cima e em baixo
+    #galeria 1cor e 2cor: degrade em cima e em baixo
+    #contato 1cor e 2cor: degrade em cima e em baixo*/ 
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      z-index: 1000;
+      box-shadow: 0 3px 15px rgb(9, 116, 53);
+      border-bottom: 1px solid #0a6607;
+      border-radius: 0 0 20px 20px;
+    }
+    nav a {
+      color: #1c8507ea;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.05rem;
+      transition: 0.3s;
+    }
+    nav a:hover,
+    nav a.active {
+      color: #84e25e;
+    }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 100px 20px;
+      position: relative;
+      border-radius: 20px;
+      margin: 20px;
+    }
+    #inicio {
+      background: linear-gradient(rgba(255, 255, 254, 0.9), rgba(16, 116, 3, 0.7)),
+        url('https://picsum.photos/1600/900?1') center/cover no-repeat;
+    }
+    #sobre {
+      background: linear-gradient(rgba(250, 245, 240, 0.9), rgba(16, 116, 3, 0.7)),
+        url('https://picsum.photos/1600/900?2') center/cover no-repeat;
+    }
+    #galeria {
+      background: linear-gradient(rgba(255, 250, 245, 0.8), rgba(255, 250, 245, 0.8)),
+        url('https://picsum.photos/1600/900?3') center/cover no-repeat;
+    }
+    #contato {
+      background: linear-gradient(rgba(250, 245, 240, 0.9), rgba(250, 245, 240, 0.9)),
+        url('https://picsum.photos/1600/900?4') center/cover no-repeat;
+    }
+
+    /* TITULOS E TEXTO
+    h1: cor do titulo de cada quadro
+    h2: cor do titulo de cada ods
+    p: cor do texto de cada quadro*/
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      margin-bottom: 20px;
+      color: #046b26;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      margin-top: 25px;
+      color: #ffffff;
+    }
+    p {
+      max-width: 700px;
+      line-height: 1.7;
+      font-size: 1.15rem;
+      margin-bottom: 20px;
+      color: #000000;
+    }
+
+    /* SEPARADORES DECORATIVOS
+    hr: cor da parede ou linha antes da ods2 */
+    hr {
+      width: 50%;
+      border: none;
+      border-top: 2px solid #128f3877;
+      margin: 25px auto;
+      border-radius: 2px;
+    }
+
+    /* BOTOES GERAIS
+    bnt 1 cor: cor da borda de cada botao (somente do site, nao do insta)
+    bnt 2 cor: cor de fundo do botao
+    bnt 3 cor: cor da letra do botao
+    
+    btn:hover 1 cor: cor do fundo do botao qnd coloca o mouse em cima
+    btn:hover 2 cor: cor da letra do botao qnd coloca o mouse em cima*/
+    .btn {
+      margin-top: 20px;
+      padding: 12px 30px;
+      border: 2px solid #0b9116;
+      border-radius: 40px;
+      background: #ffffff;
+      color: #1c6300;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .btn:hover {
+      background: #1b5e21;
+      color: #ffffff;
+      transform: scale(1.05);
+    }
+
+    /* BOTOES INSTGRAM
+    btn-instagram 1 cor: cor da borda fina do botao do insta
+    btn-instagram 2 cor: cor da letra do botao do insta
+
+    btn-instagram:hover 1 cor: cor do botao do insta qnd coloca o mouse em cima
+    btn-instagram:hover 2 cor: cor da letra do botao qnd coloca o mouse em cima*/
+    .btn-instagram {
+      display: inline-block;
+      border: 2px solid #03d41f;
+      color: #4caf59;
+      padding: 12px 25px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      margin: 10px;
+      transition: all 0.3s ease;
+    }
+    .btn-instagram:hover {
+      background: #227c22;
+      color: white;
+    }
+
+    /* GALERIA 
+    galeria img 1 cor: cor da luz de borda
+    galeria img:hover 1 cor: cor da luz da borda qnd colocao mouse em cima da imagem  */
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+      width: 85%;
+    }
+    .galeria img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgb(25, 71, 16);
+      transition: transform 0.5s, box-shadow 0.5s;
+    }
+    .galeria img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 30px rgb(28, 168, 70);
+    }
+
+    /* PEQUENA ANIMACAO*/ 
+    
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    
+    h1,
+    p,
+    h2,
+    .btn,
+    .btn-instagram,
+    .galeria img {
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    /* Estilo para os blocos ODS com cores oficiais 
+    ods-box 1cor: sombra da borda dos blocos da ods
+    ods-box 2cor: NAO IDENTIFICADO*/
+    .ods-box {
+      border-radius: 12px;
+      padding: 20px;
+      margin: 15px auto;
+      max-width: 700px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.507);
+      text-align: left;
+      color: rgb(255, 255, 255);
+    }
+    .ods2 { background-color: #4C9F38; } /* Verde ODS 2 */
+    .ods3 { background-color: #C5192D; } /* Vermelho ODS 3 */
+    .ods8 { background-color: #A21942; } /* Rosa escuro ODS 8 */
+    .ods12 { background-color: #FFB400; } /* Amarelo ODS 12 */
+    .ods-box h2 { margin-bottom: 10px; }
+    .ods-box p { line-height: 1.6; margin-bottom: 10px; color: white; }
+
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#inicio" class="active">Início</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#contato">Integrantes</a>
+  </nav>
+
+ <img src="Techcakefachalogo.jpg" alt="Faixa Techcake" style="width: 100%; height: auto; margin-top: 80px; border-radius: 10px;">
+
+
+  <section id="inicio">
+    <h1>Olá, seja bem-vindo!</h1>
+    <p>Este site foi desenvolvido para apresentar o projeto de empreendedorismo do nosso grupo, que une aprendizado, solidariedade e iniciativa.</p>
+    <p>Estamos produzindo cupcakes artesanais para arrecadar fundos e proporcionar um dia especial para as crianças da escolinha AFAI Virgília Alves de Carvalho Pinto.</p>
+    <p>Além de colocar em prática conceitos de empreendedorismo, buscamos promover o bem-estar e a alegria dessas crianças.</p>
+    <a href="#sobre" class="btn">Explorar</a>
+  </section>
+
+  <section id="sobre">
+    <h1>Sobre</h1>
+    <p>O trabalho se baseia na aplicação de alguns Objetivos de Desenvolvimento Sustentável (ODS):</p>
+    <hr />
+    <br>
+    <div class="ods-box ods2">
+      <h2>🥗ODS 2: Fome Zero e Agricultura Sustentável</h2>
+      <p>Erradicar a fome, garantir segurança alimentar e incentivar práticas agrícolas sustentáveis.</p>
+      <p><strong>Como aplicamos:</strong> Utilizamos ingredientes locais e acessíveis, promovendo alimentação de qualidade e sustentabilidade.</p>
+    </div>
+    <br>
+    <div class="ods-box ods3">
+      <h2>🎓ODS 3: Educação de Qualidade</h2>
+      <p>Garantir acesso à educação inclusiva e igualitária, reduzindo desigualdades.</p>
+      <p><strong>Como aplicamos:</strong> Todo valor arrecadado será destinado a um dia de aprendizado e diversão para as crianças da AFAI.</p>
+    </div>
+    <br>
+    <div class="ods-box ods8">
+      <h2>💼ODS 8: Trabalho Decente e Crescimento Econômico</h2>
+      <p>Promover crescimento econômico sustentável e criar empregos dignos.</p>
+      <p><strong>Como aplicamos:</strong> Desenvolvemos habilidades empreendedoras no grupo, mostrando como criatividade e trabalho em equipe geram renda justa.</p>
+    </div>
+    <br>
+    <div class="ods-box ods12">
+      <h2>🌱ODS 12: Consumo e Produção Responsáveis</h2>
+      <p>Produzir e consumir de maneira responsável, reduzindo impactos ambientais.</p>
+      <p><strong>Como aplicamos:</strong> Reduzimos desperdício, usamos materiais recicláveis e adotamos práticas conscientes na produção e venda dos cupcakes.</p>
+    </div>
+    <a href="#galeria" class="btn">Ver Galeria</a>
+  </section>
+
+  <section id="galeria">
+    <h1>Galeria</h1>
+    <p>Espaço para mostrar artes, portfólio ou fotos.</p>
+    <div class="galeria">
+      <figure>
+        <img src="cupcake1" alt="Delicioso cupcake de chocolate" />
+        <figcaption>Delicioso cupcake de chocolate</figcaption>
+      </figure>
+      <figure>
+        <img src="cupcake2" alt="Cupcake com cobertura de morango" />
+        <figcaption>Cupcake com cobertura de morango</figcaption>
+      </figure>
+      <figure>
+        <img src="cupcake3.jpg" alt="Cupcake decorado para festa" />
+        <figcaption>Cupcake decorado para festa</figcaption>
+      </figure>
+      <figure>
+        <img src="cupcake4" alt="Cupcake vegano sabor baunilha" />
+        <figcaption>Cupcake vegano sabor baunilha</figcaption>
+      </figure>
+    </div>
+    <a href="#contato" class="btn">Fale comigo</a>
+  </section>
+
+  <section id="contato" style="padding: 60px 20px; text-align: center; background: #f0f7f0; border-radius: 20px; margin: 20px;">
+    <h1>Contato</h1>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; margin-top: 30px;">
+      <div style="max-width: 220px; text-align: center;">
+        <img src="techcakelogo.jpg" alt="Techcake Logo" style="width: 200px; border-radius: 15px;">
+        <br>
+        <a href="https://instagram.com/techcake2025" target="_blank" class="btn-instagram">Instagram Techcake</a>
+      </div>
+      <div style="max-width: 220px; text-align: center;">
+        <img src="afailogo.jpg" alt="AFAI Logo" style="width: 200px; border-radius: 15px;">
+        <br>
+        <a href="https://instagram.com/afai.virgiliacarvalho" target="_blank" class="btn-instagram">Instagram AFAI</a>
+      </div>
+      <div style="max-width: 220px; text-align: center;">
+        <img src="etecmamlogo1.png" alt="Etec MAM Logo" style="width: 200px; border-radius: 15px;">
+        <br>
+        <a href="https://instagram.com/etecmam" target="_blank" class="btn-instagram">Instagram Etec MAM</a>
+      </div>
+    </div>
+    <a href="#inicio" class="btn">Voltar ao topo</a>
+  </section>
+</body>
+</html>

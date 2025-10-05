@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Techcake: Projeto de empreendedorismo com cupcakes artesanais para apoiar crianças da AFAI, alinhado aos ODS da ONU.">
+  <title>Techcake: Conheçamos!</title>
+  <link rel="icon" type="image/png" href="Logo Techcake.png" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* RESET E CONFIGURACOES BASICAS */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #000000;
+      background: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      z-index: 1000;
+      box-shadow: 0 3px 15px rgb(9, 116, 53);
+      border-bottom: 1px solid #0a6607;
+      border-radius: 0 0 20px 20px;
+    }
+    nav a {
+      color: #1c8507ea;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.05rem;
+      transition: 0.3s;
+    }
+    nav a:hover,
+    nav a.active {
+      color: #84e25e;
+    }
+
+    /* RESPONSIVO PARA NAVBAR EM MOBILE */
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px;
+      }
+      nav a {
+        font-size: 1rem;
+      }
+    }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 100px 20px;
+      position: relative;
+      border-radius: 20px;
+      margin: 20px;
+    }
+    #inicio {
+      background: linear-gradient(rgba(255, 255, 254, 0.9), rgba(16, 116, 3, 0.7)),
+        url('https://picsum.photos/1600/900?1') center/cover no-repeat;
+    }
+    #sobre {
+      background: linear-gradient(rgba(250, 245, 240, 0.9), rgba(16, 116, 3, 0.7)),
+        url('https://picsum.photos/1600/900?2') center/cover no-repeat;
+    }
+    #galeria {
+      background: linear-gradient(rgba(255, 250, 245, 0.8), rgba(255, 250, 245, 0.8)),
+        url('https://picsum.photos/1600/900?3') center/cover no-repeat;
+    }
+    #contato {
+      background: linear-gradient(rgba(250, 245, 240, 0.9), rgba(250, 245, 240, 0.9)),
+        url('https://picsum.photos/1600/900?4') center/cover no-repeat;
+    }
+
+    /* TITULOS E TEXTO */
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      margin-bottom: 20px;
+      color: #046b26;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      margin-top: 25px;
+      color: #ffffff;
+    }
+    p {
+      max-width: 700px;
+      line-height: 1.7;
+      font-size: 1.15rem;
+      margin-bottom: 20px;
+      color: #000000;
+    }
+
+    /* RESPONSIVO PARA TEXTOS */
+    @media (max-width: 768px) {
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.3rem; }
+      p { font-size: 1rem; }
+    }
+
+    /* SEPARADORES DECORATIVOS */
+    hr {
+      width: 50%;
+      border: none;
+      border-top: 2px solid #128f3877;
+      margin: 25px auto;
+      border-radius: 2px;
+    }
+
+    /* BOTOES GERAIS */
+    .btn {
+      margin-top: 20px;
+      padding: 12px 30px;
+      border: 2px solid #0b9116;
+      border-radius: 40px;
+      background: #ffffff;
+      color: #1c6300;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .btn:hover {
+      background: #1b5e21;
+      color: #ffffff;
+      transform: scale(1.05);
+    }
+
+    /* BOTOES INSTAGRAM */
+    .btn-instagram {
+      display: inline-block;
+      border: 2px solid #03d41f;
+      color: #4caf59;
+      padding: 12px 25px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      margin: 10px;
+      transition: all 0.3s ease;
+    }
+    .btn-instagram:hover {
+      background: #227c22;
+      color: white;
+    }
+
+    /* GALERIA */
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+      width: 85%;
+    }
+    .galeria figure {
+      margin: 0;
+      position: relative;
+    }
+    .galeria img {
+      width: 100%;
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgb(25, 71, 16);
+      transition: transform 0.5s, box-shadow 0.5s;
+      loading: lazy;
+    }
+    .galeria img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 30px rgb(28, 168, 70);
+    }
+    .galeria figcaption {
+      padding: 10px;
+      font-size: 0.9rem;
+      color: #1c6300;
+      font-style: italic;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 0 0 15px 15px;
+    }
+
+    /* RESPONSIVO PARA GALERIA */
+    @media (max-width: 768px) {
+      .galeria {
+        grid-template-columns: 1fr;
+        width: 100%;
+        gap: 20px;
+      }
+    }
+
+    /* ANIMACAO */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    h1, p, h2, .btn, .btn-instagram, .galeria img {
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    /* BLOCOS ODS */
+    .ods-box {
+      border-radius: 12px;
+      padding: 20px;
+      margin: 15px auto;
+      max-width: 700px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.507);
+      text-align: left;
+      color: rgb(255, 255, 255);
+    }
+    .ods2 { background-color: #4C9F38; } /* Verde ODS 2 */
+    .ods3 { background-color: #C5192D; } /* Vermelho ODS 3 */
+    .ods8 { background-color: #A21942; } /* Rosa escuro ODS 8 */
+    .ods12 { background-color: #FFB400; } /* Amarelo ODS 12 */
+    .ods-box h2 { margin-bottom: 10px; color: white; }
+    .ods-box p { line-height: 1.6; margin-bottom: 10px; color: white; }
+
+    /* CONTATO ESPECIFICO */
+    #contato {
+      padding: 60px 20px;
+      text-align: center;
+      background: #f0f7f0;
+      border-radius: 20px;
+      margin: 20px;
+    }
+    #contato .logos-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 30px;
+    }
+    #contato .logo-item {
+      max-width: 220px;
+      text-align: center;
+    }
+    #contato img {
+      width: 200px;
+      border-radius: 15px;
+      loading: lazy;
+    }
+
+    /* RESPONSIVO PARA CONTATO */
+    @media (max-width: 768px) {
+      #contato .logos-container {
+        flex-direction: column;
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#inicio" class="active">Início</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  <section id="inicio">
+    <img src="Techcakefachalogo.jpg" alt="Faixa do projeto Techcake - Cupcakes para uma causa" style="width: 100%; max-width: 600px; height: auto; border-radius: 10px; margin-bottom: 20px; loading: lazy;">
+    <h1>Olá, seja bem-vindo!</h1>
+    <p>Este site foi desenvolvido para apresentar o projeto de empreendedorismo do nosso grupo, que une aprendizado, solidariedade e iniciativa.</p>
+    <p>Estamos produzindo cupcakes artesanais para arrecadar fundos e proporcionar um dia especial para as crianças da escolinha AFAI Virgília Alves de Carvalho Pinto.</p>
+    <p>Além de colocar em prática conceitos de empreendedorismo, buscamos promover o bem-estar e a alegria dessas crianças.</p>
+    <a href="#sobre" class="btn">Explorar</a>
+  </section>
+
+  <section id="sobre">
+    <h1>Sobre</h1>
+    <p>O trabalho se baseia na aplicação de alguns Objetivos de Desenvolvimento Sustentável (ODS):</p>
+    <hr />
+    <br>
+    <div class="ods-box ods2">
+      <h2>🥗ODS 2: Fome Zero e Agricultura Sustentável</h2>
+      <p>Erradicar a fome, garantir segurança alimentar e incentivar práticas agrícolas sustentáveis.</p>
+      <p><strong>Como aplicamos:</strong> Utilizamos ingredientes locais e acessíveis, promovendo alimentação de qualidade e sustentabilidade.</p>
+    </div>
+    <br>
+    <div class="ods-box ods3">
+      <h2>🎓ODS 3: Educação de Qualidade</h2>
+      <p>Garantir acesso à educação inclusiva e igualitária, reduzindo desigualdades.</p>
+      <p><strong>Como aplicamos:</strong> Todo valor arrecadado será destinado a um dia de aprendizado e diversão para as crianças da AFAI.</p>
+    </div>
+    <br>
+    <div class="ods-box ods8">
+      <h2>💼ODS 8: Trabalho Decente e Crescimento Econômico</h2>
+      <p>Promover crescimento econômico sustentável e criar empregos dignos.</p>
+      <p><strong>Como aplicamos:</strong> Desenvolvemos habilidades empreendedoras no grupo, mostrando como criatividade e trabalho em equipe geram renda justa.</p>
+    </div>
+    <br>
+    <div class="ods-box ods12">
+      <h2>🌱ODS 12: Consumo e Produção Responsáveis</h2>
+      <p>Produzir e consumir de maneira responsável, reduzindo impactos ambientais.</p>
+      <p><strong>Como aplicamos:</strong> Reduzimos desperdício, usamos materiais recicláveis e adotamos práticas conscientes na produção e venda dos cupcakes.</p>
+    </div>
+    <a href="#galeria" class="btn">Ver Galeria</a>
+  </section>
+
+  <section id="galeria">
+    <h1>Galeria</h1>
+    <p>Espaço para mostrar artes, portfólio ou fotos.</p>
+    <div class="galeria">
+      <figure>
+        <img src="imagens/cupcake1.jpg" alt="Delicioso cupcake de chocolate" onerror="this.src='https://picsum.photos/300/300?random=1';">
+        <figcaption>Delicioso cupcake de chocolate</figcaption>
+      </figure>
+      <figure>
+        <img src="imagens/cupcake2.jpg" alt="Cupcake com cobertura de morango" onerror="this.src='https://picsum.photos/300/300?random=2';">
+        <figcaption>Cupcake com cobertura de morango</figcaption>
+      </figure>
+      <figure>
+        <img src="imagens/cupcake3.jpg" alt="Cupcake decorado para festa" onerror="this.src='https://picsum.photos/300/300?random=3';">
+        <figcaption>Cupcake decorado para festa</figcaption>
+      </figure>
+      <figure>
+        <img src="imagens/cupcake4.jpg" alt="Cupcake vegano sabor baunilha" onerror="this.src='https://picsum.photos/300/300?random=4';">
+        <figcaption>Cupcake vegano sabor baunilha</figcaption>
+      </figure>
+    </div>
+    <a href="#contato" class="btn">Fale comigo</a>
+  </section>
+
+  <section id="contato">
+    <h1>Contato</h1>
+    <div class="logos-container">
+      <div class="logo-item">
+        <img src="techcakelogo.jpg" alt="Logo do Techcake" onerror="this.src='https://picsum.photos/200/200?random=5';">
+        <br>
+        <a href="https://instagram.com/techcake2025" target="_blank" class="btn-instagram">Instagram Techcake</a>
+      </div>
+      <div class="logo-item">
+        <img src="afailogo.jpg" alt="Logo da AFAI Virgília Alves de Carvalho Pinto" onerror="this.src='https://picsum.photos/200/200?random=6';">
+        <br>
+        <a href="https://instagram.com/afai.virgiliacarvalho" target="_blank" class="btn-instagram">Instagram AFAI</a>
+      </div>
+      <div class="logo-item">
+        <img src="etecmamlogo1.png" alt="Logo da Etec MAM" onerror="this.src='https://picsum.photos/200/200?random=7';">
+        <br>
+        <a href="https://instagram.com/etecmam" target="_blank" class="btn-instagram">Instagram Etec MAM</a>
+      </div>
+    </div>
+    <a
